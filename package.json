@@ -1,0 +1,284 @@
+{
+  "name": "zovo-powershell-script-auditor",
+  "displayName": "PowerShell & PSD1 Auditor",
+  "description": "Audit .ps1, .psm1 and .psd1 scripts offline: Invoke-Expression, encoded commands, hardcoded credentials and ExecutionPolicy bypass checks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/powershell-script-auditor-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/powershell-script-auditor-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/powershell-script-auditor-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "powershell",
+    "ps1",
+    "psm1",
+    "psd1",
+    "security",
+    "secops",
+    "auditor",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-psaudit.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-psaudit.viewer",
+        "displayName": "PowerShell & PSD1 Auditor",
+        "selector": [
+          { "filenamePattern": "*.ps1" },
+          { "filenamePattern": "*.psm1" },
+          { "filenamePattern": "*.psd1" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoPsaudit.openWith",
+        "title": "Open in PowerShell & PSD1 Auditor",
+        "category": "PowerShell & PSD1 Auditor",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoPsaudit.openSample",
+        "title": "Open the Sample deploy.ps1",
+        "category": "PowerShell & PSD1 Auditor"
+      },
+      {
+        "command": "zovoPsaudit.openWalkthrough",
+        "title": "Get Started",
+        "category": "PowerShell & PSD1 Auditor"
+      },
+      {
+        "command": "zovoPsaudit.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "PowerShell & PSD1 Auditor"
+      },
+      {
+        "command": "zovoPsaudit.supportDeveloper",
+        "title": "Support the developer",
+        "category": "PowerShell & PSD1 Auditor"
+      },
+      {
+        "command": "zovoPsaudit.auditPowerShellProject",
+        "title": "Audit PowerShell & PSD1 (Pro, 1 free try)",
+        "category": "PowerShell & PSD1 Auditor"
+      },
+      {
+        "command": "zovoPsaudit.diffPowerShellFiles",
+        "title": "Compare two PowerShell files (Pro, 1 free try)",
+        "category": "PowerShell & PSD1 Auditor"
+      },
+      {
+        "command": "zovoPsaudit.exportPowerShellInventory",
+        "title": "Export PowerShell inventory (Pro, 1 free try)",
+        "category": "PowerShell & PSD1 Auditor"
+      },
+      {
+        "command": "zovoPsaudit.zovoPro.auditPowerShellProject",
+        "title": "Zovo Pro: Audit PowerShell & PSD1"
+      },
+      {
+        "command": "zovoPsaudit.zovoPro.diffPowerShellFiles",
+        "title": "Zovo Pro: Compare two PowerShell files"
+      },
+      {
+        "command": "zovoPsaudit.zovoPro.exportPowerShellInventory",
+        "title": "Zovo Pro: Export PowerShell inventory"
+      },
+      {
+        "command": "zovoPsaudit.zovoTitle.auditPowerShellProject",
+        "title": "Zovo Pro: Audit PowerShell & PSD1"
+      },
+      {
+        "command": "zovoPsaudit.zovoTitle.diffPowerShellFiles",
+        "title": "Zovo Pro: Compare two PowerShell files"
+      },
+      {
+        "command": "zovoPsaudit.zovoTitle.exportPowerShellInventory",
+        "title": "Zovo Pro: Export PowerShell inventory"
+      },
+      {
+        "command": "zovoPsaudit.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPsaudit.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPsaudit.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPsaudit.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPsaudit.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPsaudit.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPsaudit.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoPsaudit.zovoTitle.auditPowerShellProject",
+          "when": "activeCustomEditorId == 'zovo-psaudit.viewer' && config.zovoPsaudit.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPsaudit.zovoTitle.diffPowerShellFiles",
+          "when": "activeCustomEditorId == 'zovo-psaudit.viewer' && config.zovoPsaudit.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPsaudit.zovoTitle.exportPowerShellInventory",
+          "when": "activeCustomEditorId == 'zovo-psaudit.viewer' && config.zovoPsaudit.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoPsaudit.openWith",
+          "when": "resourceFilename =~ /\\.ps(1|m1|d1)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoPsaudit.zovoPro.auditPowerShellProject",
+          "when": "resourceFilename =~ /\\.ps(1|m1|d1)$/i && !explorerResourceIsFolder && config.zovoPsaudit.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPsaudit.zovoPro.diffPowerShellFiles",
+          "when": "resourceFilename =~ /\\.ps(1|m1|d1)$/i && !explorerResourceIsFolder && config.zovoPsaudit.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPsaudit.zovoPro.exportPowerShellInventory",
+          "when": "resourceFilename =~ /\\.ps(1|m1|d1)$/i && !explorerResourceIsFolder && config.zovoPsaudit.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoPsaudit.auditPowerShellProject", "when": "config.zovoPsaudit.showProTools" },
+        { "command": "zovoPsaudit.diffPowerShellFiles", "when": "config.zovoPsaudit.showProTools" },
+        { "command": "zovoPsaudit.exportPowerShellInventory", "when": "config.zovoPsaudit.showProTools" },
+        { "command": "zovoPsaudit.zovoPro.auditPowerShellProject", "when": "false" },
+        { "command": "zovoPsaudit.zovoPro.diffPowerShellFiles", "when": "false" },
+        { "command": "zovoPsaudit.zovoPro.exportPowerShellInventory", "when": "false" },
+        { "command": "zovoPsaudit.zovoTitle.auditPowerShellProject", "when": "false" },
+        { "command": "zovoPsaudit.zovoTitle.diffPowerShellFiles", "when": "false" },
+        { "command": "zovoPsaudit.zovoTitle.exportPowerShellInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "PowerShell & PSD1 Auditor",
+      "properties": {
+        "zovoPsaudit.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "PowerShell .ps1, .psm1 and .psd1 files up to this size open in PowerShell & PSD1 Auditor."
+        },
+        "zovoPsaudit.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed functions, commands, parameters and manifest entries shown on one page."
+        },
+        "zovoPsaudit.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (PowerShell audit, file diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoPsaudit.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 PowerShell files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoPsaudit.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.psaudit.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoPsaudit.start",
+        "title": "Get started with PowerShell & PSD1 Auditor",
+        "description": "Audit .ps1, .psm1 and .psd1 PowerShell scripts and module manifests offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a PowerShell .ps1, .psm1 or .psd1 file",
+            "description": "Click any .ps1, .psm1 or .psd1 file in the Explorer, or run Open in PowerShell & PSD1 Auditor.\n[Open the sample deploy.ps1](command:zovoPsaudit.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A PowerShell deploy.ps1 file open in the auditor showing functions, parameters, module imports and static security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoPsaudit.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
